@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Platform</title>
+    <style>
+        /* Common Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        /* Login and Signup Styles */
+        .auth-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #f57224;
+            border: none;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #e5611a;
+        }
+
+        .show-password-box {
+            position: absolute;
+            right: 10px;
+            top: 35px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000; /* Black color for the icon */
+            font-size: 16px;
+        }
+
+        .switch-auth {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .switch-auth a {
+            color: #f57224;
+            text-decoration: none;
+        }
+
+        .switch-auth a:hover {
+            text-decoration: underline;
+        }
+
+        /* Homepage Styles */
+        .homepage {
+            display: none; /* Initially hidden */
+        }
+
+        .header {
+            background-color: #f57224;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-bar {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-bar input {
+            width: 60%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .add-product-btn {
+            background-color: #fff;
+            color: #f57224;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .add-product-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        .logout-btn {
+            background-color: #fff;
+            color: #f57224;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            display: none; /* Initially hidden */
+        }
+
+        .logout-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .product-card img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+
+        .product-card h3 {
+            margin: 10px 0;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .product-card p {
+            color: #555;
+        }
+
+        .product-card button {
+            background-color: #f57224;
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .product-card button:hover {
+            background-color: #e5611a;
+        }
+
+        /* Cart Styles */
+        .cart-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            max-height: 80vh;
+            overflow-y: auto;
+            display: none; /* Initially hidden */
+        }
+
+        .cart-container h2 {
+            margin-top: 0;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .cart-item img {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            margin-right: 10px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-details h4 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .cart-item-details p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .cart-item-actions button {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .cart-emoji {
+            font-size: 24px;
+            cursor: pointer;
+            display: none; /* Initially hidden */
+        }
+
+        /* Add Product Form Styles */
+        #addProductForm {
+            display: none;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        #addProductForm .input-group {
+            margin-bottom: 15px;
+        }
+
+        #addProductForm input[type="file"] {
+            display: none;
+        }
+
+        #addProductForm .file-upload-label {
+            display: inline-block;
+            padding: 8px 12px;
+            background-color: #f57224;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        #addProductForm .file-upload-label:hover {
+            background-color: #e5611a;
+        }
+
+        #addProductForm .file-name {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Section -->
+    <div id="loginSection" class="auth-container">
+        <h2>Login</h2>
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="email">Email or Phone</label>
+                <input type="text" id="email" name="email" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+                <div class="show-password-box" onclick="togglePassword('password')">👁️</div>
+            </div>
+            <button type="button" onclick="loginUser()">Login</button>
+        </form>
+        <div class="switch-auth">
+            Don't have an account? <a href="#" onclick="showSignup()">Sign Up</a>
+        </div>
+    </div>
+
+    <!-- Signup Section -->
+    <div id="signupSection" class="auth-container" style="display: none;">
+        <h2>Sign Up</h2>
+        <form id="signupForm">
+            <div class="input-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" required>
+            </div>
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="input-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+                <div class="show-password-box" onclick="togglePassword('password')">👁️</div>
+            </div>
+            <button type="button" onclick="signupUser()">Sign Up</button>
+        </form>
+        <div class="switch-auth">
+            Already have an account? <a href="#" onclick="showLogin()">Login</a>
+        </div>
+    </div>
+
+    <!-- Homepage Section -->
+    <div id="homepageSection" class="homepage">
+        <div class="header">
+            <h1>Welcome to Our E-Commerce Platform</h1>
+            <div class="cart-emoji" onclick="toggleCart()">🛒</div>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search for products..." oninput="filterProducts()">
+            <button class="add-product-btn" onclick="showAddProductForm()">Add Product</button>
+            <button class="logout-btn" onclick="logoutUser()">Logout</button>
+        </div>
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be dynamically added here -->
+        </div>
+    </div>
+
+    <!-- Cart Section -->
+    <div id="cartSection" class="cart-container">
+        <h2>Cart</h2>
+        <div id="cartItems">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+    </div>
+
+    <!-- Add Product Form (Hidden by Default) -->
+    <div id="addProductForm" class="auth-container">
+        <h2>Add Product</h2>
+        <form id="productForm">
+            <div class="input-group">
+                <label for="productName">Product Name</label>
+                <input type="text" id="productName" name="productName" required>
+            </div>
+            <div class="input-group">
+                <label for="productPrice">Price</label>
+                <input type="number" id="productPrice" name="productPrice" required>
+            </div>
+            <div class="input-group">
+                <label for="productDescription">Description</label>
+                <textarea id="productDescription" name="productDescription" rows="3" required></textarea>
+            </div>
+            <div class="input-group">
+                <label for="productCategory">Category</label>
+                <select id="productCategory" name="productCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Home & Kitchen">Home & Kitchen</option>
+                    <option value="Books">Books</option>
+                    <option value="Sports">Sports</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="productImage">Add Picture</label>
+                <input type="file" id="productImage" name="productImage" accept="image/*" onchange="displayFileName()" required>
+                <label for="productImage" class="file-upload-label">Choose File</label>
+                <div id="fileName" class="file-name"></div>
+            </div>
+            <button type="button" onclick="addProduct()">Add Product</button>
+        </form>
+    </div>
+
+    <script>
+        // Sample Products Data
+        const products = [
+            { name: "Product 1", price: "₹500", description: "This is a sample product.", category: "Electronics", image: "https://via.placeholder.com/150" },
+            { name: "Product 2", price: "₹700", description: "This is another sample product.", category: "Fashion", image: "https://via.placeholder.com/150" },
+            { name: "Product 3", price: "₹1000", description: "This is yet another sample product.", category: "Home & Kitchen", image: "https://via.placeholder.com/150" }
+        ];
+
+        // Cart Data
+        let cart = [];
+
+        // Display Products on Homepage
+        function displayProducts(products) {
+            const productsGrid = document.getElementById('productsGrid');
+            productsGrid.innerHTML = '';
+            products.forEach(product => {
+                const productCard = `
+                    <div class="product-card">
+                        <img src="${product.image}" alt="${product.name}">
+                        <h3>${product.name}</h3>
+                        <p>${product.price}</p>
+                        <p><strong>Category:</strong> ${product.category}</p>
+                        <p><strong>Description:</strong> ${product.description}</p>
+                        <button onclick="addToCart('${product.name}', '${product.price}', '${product.image}')">Add to Cart</button>
+                    </div>
+                `;
+                productsGrid.innerHTML += productCard;
+            });
+        }
+
+        // Add Product to Cart
+        function addToCart(name, price, image) {
+            const product = { name, price, image };
+            cart.push(product);
+            updateCart();
+        }
+
+        // Remove Product from Cart
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        // Update Cart Display
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            cartItems.innerHTML = '';
+            cart.forEach((item, index) => {
+                const cartItem = `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="cart-item-details">
+                            <h4>${item.name}</h4>
+                            <p>${item.price}</p>
+                        </div>
+                        <div class="cart-item-actions">
+                            <button onclick="removeFromCart(${index})">Remove</button>
+                        </div>
+                    </div>
+                `;
+                cartItems.innerHTML += cartItem;
+            });
+        }
+
+        // Toggle Cart Visibility
+        function toggleCart() {
+            const cartContainer = document.getElementById('cartSection');
+            if (cartContainer.style.display === 'block') {
+                cartContainer.style.display = 'none';
+            } else {
+                cartContainer.style.display = 'block';
+            }
+        }
+
+        // Filter Products Based on Search Input
+        function filterProducts() {
+            const searchInput = document.getElementById('searchInput').value.toLowerCase();
+            const filteredProducts = products.filter(product =>
+                product.name.toLowerCase().includes(searchInput) ||
+                product.category.toLowerCase().includes(searchInput) ||
+                product.description.toLowerCase().includes(searchInput)
+            );
+            displayProducts(filteredProducts);
+        }
+
+        // Show Add Product Form
+        function showAddProductForm() {
+            document.getElementById('addProductForm').style.display = 'block';
+        }
+
+        // Display Selected File Name
+        function displayFileName() {
+            const fileInput = document.getElementById('productImage');
+            const fileNameDiv = document.getElementById('fileName');
+            if (fileInput.files.length > 0) {
+                fileNameDiv.textContent = fileInput.files[0].name;
+            } else {
+                fileNameDiv.textContent = '';
+            }
+        }
+
+        // Add New Product
+        function addProduct() {
+            const productName = document.getElementById('productName').value;
+            const productPrice = `₹${document.getElementById('productPrice').value}`;
+            const productDescription = document.getElementById('productDescription').value;
+            const productCategory = document.getElementById('productCategory').value;
+            const productImage = document.getElementById('productImage').files[0];
+
+            if (!productImage) {
+                alert("Please upload a product image.");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const newProduct = {
+                    name: productName,
+                    price: productPrice,
+                    description: productDescription,
+                    category: productCategory,
+                    image: e.target.result
+                };
+
+                products.push(newProduct);
+                displayProducts(products);
+                document.getElementById('addProductForm').style.display = 'none';
+                document.getElementById('productForm').reset();
+                document.getElementById('fileName').textContent = '';
+            };
+            reader.readAsDataURL(productImage);
+        }
+
+        // Toggle Password Visibility
+        function togglePassword(inputId) {
+            const passwordInput = document.getElementById(inputId);
+            const showPasswordBox = passwordInput.nextElementSibling;
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                showPasswordBox.textContent = "🙈";
+            } else {
+                passwordInput.type = "password";
+                showPasswordBox.textContent = "👁️";
+            }
+        }
+
+        // Switch to Signup Section
+        function showSignup() {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('signupSection').style.display = 'block';
+            document.getElementById('homepageSection').style.display = 'none';
+        }
+
+        // Switch to Login Section
+        function showLogin() {
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('signupSection').style.display = 'none';
+            document.getElementById('homepageSection').style.display = 'none';
+        }
+
+        // Login User
+        function loginUser() {
+            alert("Login successful!");
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('homepageSection').style.display = 'block';
+            document.querySelector('.cart-emoji').style.display = 'block'; // Show cart emoji
+            document.querySelector('.logout-btn').style.display = 'block'; // Show logout button
+        }
+
+        // Signup User
+        function signupUser() {
+            alert("Signup successful!");
+            document.getElementById('signupSection').style.display = 'none';
+            document.getElementById('homepageSection').style.display = 'block';
+            document.querySelector('.cart-emoji').style.display = 'block'; // Show cart emoji
+            document.querySelector('.logout-btn').style.display = 'block'; // Show logout button
+        }
+
+        // Logout User
+        function logoutUser() {
+            alert("Logout successful!");
+            document.getElementById('homepageSection').style.display = 'none';
+            document.getElementById('loginSection').style.display = 'block';
+            document.querySelector('.cart-emoji').style.display = 'none'; // Hide cart emoji
+            document.querySelector('.logout-btn').style.display = 'none'; // Hide logout button
+            cart = []; // Clear cart
+            updateCart(); // Update cart display
+        }
+
+        // Show Homepage
+        function showHomepage() {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('signupSection').style.display = 'none';
+            document.getElementById('homepageSection').style.display = 'block';
+            displayProducts(products);
+        }
+    </script>
+</body>
+</html>
